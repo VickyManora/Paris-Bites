@@ -11,7 +11,7 @@ import { AdminPanel } from "@/components/admin/AdminPanel";
  * nothing else.
  */
 export const metadata: Metadata = {
-  title: "Orders · Paris Bites",
+  title: "Orders",
   robots: { index: false, follow: false },
 };
 

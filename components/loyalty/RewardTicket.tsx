@@ -12,7 +12,7 @@ import {
   subscribePhone,
   useLoyalty,
 } from "@/lib/loyalty/client";
-import { phaseAt, timeUntilOpen } from "@/lib/live-activity";
+import { phaseAt, reopensAfterDayOff, timeUntilOpen } from "@/lib/live-activity";
 import * as cart from "@/lib/cart-store";
 import { ease } from "../motion/Reveal";
 
@@ -372,6 +372,7 @@ function Dots({
  */
 function serviceNote(now: Date): string | null {
   if (phaseAt(now) === "open") return null;
+  if (reopensAfterDayOff(now)) return heroTicket.opensTuesday;
 
   const { total, hours, minutes } = timeUntilOpen(now);
   if (total <= 0) return null;
