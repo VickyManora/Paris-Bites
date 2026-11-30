@@ -8,14 +8,30 @@
 export const brand = {
   name: "Paris Bites",
   descriptor: "Chocolaterie & Desserts",
-  tagline: "Handcrafted desserts made fresh, every day.",
+  tagline: "Handcrafted desserts, made fresh to order.",
   city: "Pune",
   area: "Aundh",
   /* One sentence describing the business, used by the page metadata, the
      link preview and the installed app's manifest. It lives here rather than
      beside any one of them so those three can never drift apart. */
   description:
-    "Handcrafted chocolate dessert bowls and waffles, made fresh to order at the Paris Bites dessert cart in Aundh, Pune. Open daily from 7 PM to 11 PM.",
+    "Handcrafted chocolate bowls and waffles, made fresh to order at the Paris Bites dessert cart near Westend Mall, Aundh, Pune. Open Tue–Sun, 7–11 PM.",
+};
+
+/* ── Opening hours ─────────────────────────────────────────
+   The single source for when the cart is open. The structured data Google
+   reads (lib/structured-data.ts) is built from this, and the countdown and
+   counters in lib/live-activity.ts follow it — so the hours shown on the
+   page, the hours in search results and the "open now" pill cannot disagree.
+   Change the hours here, then the matching copy below (it says them in words).
+   ───────────────────────────────────────────────────────── */
+export const openingHours = {
+  /** 24-hour clock, local (IST) */
+  opens: 19,
+  closes: 23,
+  /** 0 = Sunday … 6 = Saturday; the cart does not open on these days */
+  closedWeekdays: [1] as readonly number[],
+  closedDayName: "Monday",
 };
 
 /* ── Installed app ─────────────────────────────────────────
@@ -33,9 +49,11 @@ export const installedApp = {
 };
 
 export const links = {
-  whatsapp: "https://wa.me/917447360809",
-  whatsappNumber: "917447360809",
+  whatsapp: "https://wa.me/918989942017",
+  whatsappNumber: "918989942017",
   instagram: "https://www.instagram.com/parisbitesofficial/",
+  /** the Google listing's reviews — every "Read our Google Reviews" link */
+  googleReviews: "https://maps.app.goo.gl/Th9Ek6JtDf4gN9D56",
   /** the place itself — used by the map card and "Open in Google Maps" */
   maps: "https://maps.app.goo.gl/NvWorxyM6D2BoDHz6",
   /* "Get Directions" should start navigating, not open a page you then have
@@ -65,9 +83,29 @@ export const reviews = {
   /** ratings left on the listing */
   count: 254,
   source: "Google reviews",
-  url: links.maps,
+  url: links.googleReviews,
   /** the whole claim in one sentence — the stars themselves are decorative */
   aria: "Rated 4.9 out of 5 from 254 Google reviews",
+};
+
+/* ── Reviews section ───────────────────────────────────────
+   A pointer to the reviews, not a copy of them: the numbers come from
+   `reviews` above and the button opens the Google listing, so nothing here
+   can claim more than the listing shows. No rating markup goes into the
+   structured data — Google ignores self-served ratings for a business.
+   ───────────────────────────────────────────────────────── */
+export const reviewsSection = {
+  kicker: "Google reviews",
+  heading: [
+    { text: "Read our customer", accent: false },
+    { text: "reviews", accent: true },
+  ],
+  body: "Read what customers are saying about our bowls and waffles, straight from our Google listing.",
+  ratingLabel: "Loved by dessert lovers",
+  countLabel: "Google reviews",
+  countNote: "Customer trust",
+  cta: "Read our Google Reviews",
+  footerLink: "Read our Google Reviews",
 };
 
 /* ── Link preview ──────────────────────────────────────────
@@ -88,7 +126,7 @@ export const nav = {
     { label: "Waffles", href: "#waffles" },
     { label: "Visit", href: "#visit" },
   ],
-  hours: "Open daily 7–11 PM",
+  hours: "Tue–Sun 7–11 PM",
 };
 
 export const hero = {
@@ -144,6 +182,8 @@ export const heroTicket = {
   opensIn: "doors open in",
   /** used instead of a countdown once it is more than half a day out */
   opensAt: "doors open 7 PM",
+  /** today is the day off, or the next opening is after it */
+  opensTuesday: "back Tuesday 7 PM",
 };
 
 /* ── The ambient band under the hero ───────────────────────
@@ -157,7 +197,7 @@ export const marquee = {
   items: [
     "Prepared fresh after you order",
     "Loved by chocolate lovers in Aundh",
-    "Open daily 7–11 PM",
+    "Open 7–11 PM · Closed Mondays",
     "Aundh, Pune",
   ],
 };
@@ -176,6 +216,8 @@ export const liveActivity = {
   servingTonight: "Serving tonight",
   opening: "Opens at 7 PM",
   ended: "Back tomorrow at 7 PM",
+  /** today is the day off, or tonight was the last night before it */
+  dayOff: "Closed Mondays · back Tuesday 7 PM",
   statusOpen: "Live",
   /** prefix for the countdown that replaces a plain "opening soon" */
   statusCountdown: "Opens in",
@@ -507,7 +549,7 @@ export const visit = {
       title: "When",
       lines: [
         "Open from 7 PM to 11 PM",
-        "Every day of the week",
+        "Tuesday to Sunday · Closed Mondays",
         "Fresh batches, limited quantity",
       ],
     },
@@ -527,7 +569,7 @@ export const visit = {
   /** the one line someone reads out to a driver */
   address: "Near Nexus Westend Mall, Aundh, Pune",
   hoursTitle: "Open from 7 PM to 11 PM",
-  hoursLines: ["Every day of the week", "Fresh batches, limited quantity"],
+  hoursLines: ["Tuesday to Sunday · Closed Mondays", "Fresh batches, limited quantity"],
   /* closes the section — the invitation, not another set of facts */
   ctaBody:
     "Just minutes from Nexus Westend Mall, with something delicious waiting for you.",

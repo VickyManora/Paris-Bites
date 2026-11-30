@@ -8,7 +8,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "motion/react";
-import { hero, links } from "@/lib/content";
+import { brand, hero, links } from "@/lib/content";
 import { wafflePhotos } from "@/lib/waffle-images";
 import { BowlArt } from "./art/BowlArt";
 import { Chunk } from "./art/Chunk";
@@ -84,7 +84,15 @@ export function Hero() {
           className="max-w-xl lg:col-start-1 lg:row-start-1"
         >
           <h1 className="display text-[clamp(2.7rem,7.4vw,5rem)]">
-            <RisingLines lines={hero.headline} />
+            {/* The visible headline is a mood, not a description. Search
+                engines and screen readers get what the page actually is
+                first; sighted visitors see exactly what they saw before. */}
+            <span className="sr-only">
+              {`${brand.name}: chocolate dessert bowls & waffles in ${brand.area}, ${brand.city} — `}
+            </span>
+            {/* a short rise that starts mostly in view, so the headline is
+                painted in the first frame rather than after hydration */}
+            <RisingLines lines={hero.headline} from="34%" />
           </h1>
 
           <motion.p
@@ -160,8 +168,12 @@ export function Hero() {
                 waffle is landscape where the bowl is square, so it takes more
                 width to carry the same visual weight. */}
             <motion.div
-              initial={{ opacity: 0, y: 70, rotate: 5 }}
-              animate={{ opacity: 1, y: 0, rotate: 3 }}
+              /* No opacity in the entrance: these two photos are the page's
+                 largest paint (LCP), and an element at opacity 0 does not
+                 count as painted until JavaScript has hydrated and faded it
+                 in. Visible in the server HTML, they still settle into place. */
+              initial={{ y: 70, rotate: 5 }}
+              animate={{ y: 0, rotate: 3 }}
               transition={{ duration: 1.3, delay: 0.5, ease }}
               className="absolute bottom-[13%] right-0 w-[98%] max-w-[400px] origin-bottom sm:bottom-[6%] [transform-style:preserve-3d] sm:right-[1%] sm:w-[60%] lg:right-[1%] lg:w-[64%] lg:max-w-[470px]"
             >
@@ -177,8 +189,8 @@ export function Hero() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 80, rotate: -6 }}
-              animate={{ opacity: 1, y: 0, rotate: -3 }}
+              initial={{ y: 80, rotate: -6 }}
+              animate={{ y: 0, rotate: -3 }}
               transition={{ duration: 1.3, delay: 0.36, ease }}
               className="absolute bottom-0 left-[6%] z-10 w-[76%] max-w-[330px] origin-bottom [transform-style:preserve-3d] sm:left-[27%] sm:w-[46%] lg:left-[4%] lg:w-[52%] lg:max-w-[380px]"
             >

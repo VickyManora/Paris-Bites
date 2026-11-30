@@ -17,9 +17,29 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-/** service window, local time: 7 PM – 11 PM, every day */
-export const SERVICE_OPEN_HOUR = 19;
-export const SERVICE_CLOSE_HOUR = 23;
+import { openingHours } from "./content";
+
+/** service window, local time: 7 PM – 11 PM, except the weekly day off */
+export const SERVICE_OPEN_HOUR = openingHours.opens;
+export const SERVICE_CLOSE_HOUR = openingHours.closes;
+
+/** the cart's weekly day off (Monday) — no service at any hour */
+export function isDayOff(now: Date): boolean {
+  return openingHours.closedWeekdays.includes(now.getDay());
+}
+
+/**
+ * True when the next opening is the far side of a day off — all of Monday,
+ * and Sunday night after close. "Back tomorrow" would be wrong then, so the
+ * UI names the day instead.
+ */
+export function reopensAfterDayOff(now: Date): boolean {
+  if (isDayOff(now)) return true;
+  if (phaseAt(now) !== "closed") return false;
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  return isDayOff(tomorrow);
+}
 
 /** where the simulated counters stood on the launch day */
 const LAUNCH = Date.UTC(2026, 8, 1); // 1 Sep 2026
@@ -79,6 +99,8 @@ export function nextOpening(now: Date): Date {
   const open = new Date(now);
   open.setHours(SERVICE_OPEN_HOUR, 0, 0, 0);
   if (now >= open) open.setDate(open.getDate() + 1);
+  // skip the day off; bounded so a misconfigured week cannot spin forever
+  for (let i = 0; i < 7 && isDayOff(open); i++) open.setDate(open.getDate() + 1);
   return open;
 }
 
@@ -123,6 +145,7 @@ export function formatCountdown({
 }
 
 export function phaseAt(now: Date): ServicePhase {
+  if (isDayOff(now)) return "closed";
   const h = now.getHours();
   if (h < SERVICE_OPEN_HOUR) return "before";
   if (h >= SERVICE_CLOSE_HOUR) return "closed";
@@ -147,7 +170,8 @@ export function activityAt(now: Date): Activity {
   const bowlsToday = 6 + Math.floor(seeded(day * 7 + 3) * 5); // 6..10
   const wafflesToday = 2 + Math.floor(seeded(day * 7 + 4) * 2); // 2..3
 
-  if (phase === "before") return { phase, bowls, waffles, simulated: true };
+  // nothing is served on the day off, so the day adds nothing
+  if (phase === "before" || isDayOff(now)) return { phase, bowls, waffles, simulated: true };
   if (phase === "closed") {
     return { phase, bowls: bowls + bowlsToday, waffles: waffles + wafflesToday, simulated: true };
   }

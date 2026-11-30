@@ -54,7 +54,7 @@ export function Rating({
   );
 }
 
-function Stars({ size }: { size: number }) {
+export function Stars({ size }: { size: number }) {
   const filled = Math.floor(reviews.rating);
   const partial = reviews.rating - filled;
 
