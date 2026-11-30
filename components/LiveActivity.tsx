@@ -6,6 +6,7 @@ import { liveActivity } from "@/lib/content";
 import {
   activityAt,
   formatCountdown,
+  reopensAfterDayOff,
   timeUntilOpen,
   type Activity,
 } from "@/lib/live-activity";
@@ -37,11 +38,13 @@ export function LiveActivity({
 }) {
   const [activity, setActivity] = useState<Activity | null>(null);
   const [countdown, setCountdown] = useState<string | null>(null);
+  const [dayOff, setDayOff] = useState(false);
 
   useEffect(() => {
     const read = () => {
       const now = new Date();
       setActivity(activityAt(now));
+      setDayOff(reopensAfterDayOff(now));
       const left = timeUntilOpen(now);
       setCountdown(left.total > 0 ? formatCountdown(left) : null);
     };
@@ -65,9 +68,11 @@ export function LiveActivity({
     ? liveActivity.heading
     : activity.phase === "open"
       ? liveActivity.servingTonight
-      : activity.phase === "before"
-        ? liveActivity.opening
-        : liveActivity.ended;
+      : dayOff
+        ? liveActivity.dayOff
+        : activity.phase === "before"
+          ? liveActivity.opening
+          : liveActivity.ended;
 
   return (
     <div className={`flex flex-col gap-1.5 ${align === "center" ? "items-center" : ""} ${className}`}>

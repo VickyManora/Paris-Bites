@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { menu } from "@/lib/content";
+import { brand, menu } from "@/lib/content";
 import type { Bowl as BowlType, Category } from "@/lib/content";
 import { BowlArt } from "./art/BowlArt";
 import { Reveal, RisingLines, Stagger, riseItem } from "./motion/Reveal";
@@ -88,7 +88,7 @@ function BowlCard({ bowl, category }: { bowl: BowlType; category: Category }) {
         <BowlArt
           tone={bowl.tone}
           id={bowl.id}
-          label={bowl.name}
+          label={`${bowl.name.replace(/ Bowl$/, "")} dessert bowl from ${brand.name}`}
           width={176}
           sizes="(max-width: 640px) 45vw, (max-width: 1024px) 24vw, 176px"
           className={className}

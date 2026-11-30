@@ -8,7 +8,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "motion/react";
-import { hero, links } from "@/lib/content";
+import { brand, hero, links } from "@/lib/content";
 import { wafflePhotos } from "@/lib/waffle-images";
 import { BowlArt } from "./art/BowlArt";
 import { Chunk } from "./art/Chunk";
@@ -84,6 +84,12 @@ export function Hero() {
           className="max-w-xl lg:col-start-1 lg:row-start-1"
         >
           <h1 className="display text-[clamp(2.7rem,7.4vw,5rem)]">
+            {/* The visible headline is a mood, not a description. Search
+                engines and screen readers get what the page actually is
+                first; sighted visitors see exactly what they saw before. */}
+            <span className="sr-only">
+              {`${brand.name}: chocolate dessert bowls & waffles in ${brand.area}, ${brand.city} — `}
+            </span>
             <RisingLines lines={hero.headline} />
           </h1>
 

@@ -21,7 +21,7 @@ for day-to-day updates.
 
 ```ts
 export const links = {
-  whatsapp: "https://wa.me/917447360809",
+  whatsapp: "https://wa.me/918989942017",
   instagram: "https://instagram.com/parisbitesofficial",
   maps: "https://maps.app.goo.gl/NvWorxyM6D2BoDHz6",
 };
