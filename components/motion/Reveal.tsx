@@ -79,8 +79,11 @@ export function RisingLines({
   className = "",
   lineClassName = "",
   delay = 0.15,
+  from = "108%",
 }: {
   lines: { text: string; accent?: boolean }[];
+  /** where each line starts below its rest position; "108%" is fully hidden */
+  from?: string;
   className?: string;
   lineClassName?: string;
   delay?: number;
@@ -95,7 +98,7 @@ export function RisingLines({
         >
           <motion.span
             className={`block ${line.accent ? "accent" : ""}`}
-            initial={reduce ? undefined : { y: "108%" }}
+            initial={reduce ? undefined : { y: from }}
             animate={reduce ? undefined : { y: "0%" }}
             transition={{ duration: 1.05, delay: delay + i * 0.11, ease }}
           >

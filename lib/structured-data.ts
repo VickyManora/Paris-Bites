@@ -10,10 +10,10 @@ import { absolute, siteUrl } from "./site";
  * hours the page renders — so what Google reads cannot drift from what a
  * visitor sees. Rules this file keeps on purpose:
  *
- *  - No invented facts. There is no street number, postcode or coordinates
- *    for a dessert cart, so the address says only what the page says ("Near
- *    Nexus Westend Mall, Aundh, Pune") and `hasMap` points at the real
- *    Google Maps listing, which is where Google gets the exact pin anyway.
+ *  - No invented facts. There is no street number or postcode for a dessert
+ *    cart, so the address says only what the page says ("Near Nexus Westend
+ *    Mall, Aundh, Pune"). The `geo` pin is the cart's verified position, and
+ *    `hasMap` points at the real Google Maps listing.
  *  - No review or rating markup. Google ignores self-served ratings for a
  *    LocalBusiness and can treat them as spam; the Google rating belongs to
  *    the Business Profile, which shows it in search on its own.
@@ -129,6 +129,11 @@ export function homeJsonLd() {
           { "@type": "Place", name: `${brand.area}, ${brand.city}` },
           { "@type": "City", name: brand.city },
         ],
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 18.56562142492707,
+          longitude: 73.80123978465578,
+        },
         hasMap: links.maps,
         openingHoursSpecification: [
           {

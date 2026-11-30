@@ -5,6 +5,7 @@ import { FreshFromTheCart } from "@/components/FreshFromTheCart";
 import { Why } from "@/components/Why";
 import { Menu } from "@/components/Menu";
 import { Waffles } from "@/components/Waffles";
+import { Reviews } from "@/components/Reviews";
 import { Visit } from "@/components/Visit";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
@@ -26,6 +27,7 @@ export default function Home() {
         <Why />
         <Menu />
         <Waffles />
+        <Reviews />
         <Visit />
       </main>
       <Footer />

@@ -52,6 +52,8 @@ export const links = {
   whatsapp: "https://wa.me/918989942017",
   whatsappNumber: "918989942017",
   instagram: "https://www.instagram.com/parisbitesofficial/",
+  /** the Google listing's reviews — every "Read our Google Reviews" link */
+  googleReviews: "https://maps.app.goo.gl/Th9Ek6JtDf4gN9D56",
   /** the place itself — used by the map card and "Open in Google Maps" */
   maps: "https://maps.app.goo.gl/NvWorxyM6D2BoDHz6",
   /* "Get Directions" should start navigating, not open a page you then have
@@ -81,9 +83,29 @@ export const reviews = {
   /** ratings left on the listing */
   count: 254,
   source: "Google reviews",
-  url: links.maps,
+  url: links.googleReviews,
   /** the whole claim in one sentence — the stars themselves are decorative */
   aria: "Rated 4.9 out of 5 from 254 Google reviews",
+};
+
+/* ── Reviews section ───────────────────────────────────────
+   A pointer to the reviews, not a copy of them: the numbers come from
+   `reviews` above and the button opens the Google listing, so nothing here
+   can claim more than the listing shows. No rating markup goes into the
+   structured data — Google ignores self-served ratings for a business.
+   ───────────────────────────────────────────────────────── */
+export const reviewsSection = {
+  kicker: "Google reviews",
+  heading: [
+    { text: "Read our customer", accent: false },
+    { text: "reviews", accent: true },
+  ],
+  body: "Read what customers are saying about our bowls and waffles, straight from our Google listing.",
+  ratingLabel: "Loved by dessert lovers",
+  countLabel: "Google reviews",
+  countNote: "Customer trust",
+  cta: "Read our Google Reviews",
+  footerLink: "Read our Google Reviews",
 };
 
 /* ── Link preview ──────────────────────────────────────────

@@ -1,6 +1,7 @@
-import { brand, footer, links, nav } from "@/lib/content";
+import { brand, footer, links, nav, reviewsSection } from "@/lib/content";
 import { Choco } from "./art/Choco";
 import { Logo } from "./brand/Logo";
+import { GoogleG } from "./Reviews";
 
 export function Footer() {
   return (
@@ -61,6 +62,18 @@ export function Footer() {
                     className="-my-1 inline-block py-3 text-sm text-ink-500 transition-colors hover:text-ink-900 lg:my-0 lg:py-0"
                   >
                     Instagram
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={links.googleReviews}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${reviewsSection.footerLink} (opens in a new tab)`}
+                    className="-my-1 inline-flex items-center gap-2 py-3 text-sm text-ink-500 transition-colors hover:text-ink-900 lg:my-0 lg:py-0"
+                  >
+                    <GoogleG className="size-3.5 shrink-0 opacity-80" />
+                    {reviewsSection.footerLink}
                   </a>
                 </li>
                 <li>
