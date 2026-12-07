@@ -507,6 +507,10 @@ function ContactDetails({
     );
   }
 
+  /* text-base (16px) on phones, not text-sm: iOS Safari zooms the page into
+     any field smaller than 16px when it is focused, and inside this fixed,
+     slid-in drawer that zoom leaves a stale caret painted where the field
+     used to be — a second cursor in the other field, or one floating below. */
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <label className="block">
@@ -516,7 +520,7 @@ function ContactDetails({
           onChange={(e) => onName(e.target.value)}
           placeholder={copy.namePlaceholder}
           autoComplete="name"
-          className="mt-2 w-full rounded-full border border-ink-900/12 bg-cream-50 px-5 py-3 text-sm text-ink-900 outline-none transition-colors placeholder:text-muted focus:border-gold-500"
+          className="mt-2 w-full rounded-full border border-ink-900/12 bg-cream-50 px-5 py-3 text-base text-ink-900 outline-none sm:text-sm transition-colors placeholder:text-muted focus:border-gold-500"
         />
       </label>
 
@@ -529,7 +533,7 @@ function ContactDetails({
           placeholder="10-digit mobile"
           inputMode="tel"
           autoComplete="tel"
-          className="mt-2 w-full rounded-full border border-ink-900/12 bg-cream-50 px-5 py-3 text-sm text-ink-900 outline-none transition-colors placeholder:text-muted focus:border-gold-500"
+          className="mt-2 w-full rounded-full border border-ink-900/12 bg-cream-50 px-5 py-3 text-base text-ink-900 outline-none sm:text-sm transition-colors placeholder:text-muted focus:border-gold-500"
         />
       </label>
     </div>

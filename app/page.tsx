@@ -9,6 +9,7 @@ import { Reviews } from "@/components/Reviews";
 import { Visit } from "@/components/Visit";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { FloatingCart } from "@/components/cart/FloatingCart";
 import { homeJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
         <Visit />
       </main>
       <Footer />
+      <FloatingCart />
       <CartDrawer />
     </>
   );
