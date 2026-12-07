@@ -49,6 +49,30 @@ async function whatsappReachable(): Promise<boolean> {
   }
 }
 
+/**
+ * Hand the order to WhatsApp, and make sure it actually gets there.
+ *
+ * This runs after the order has been saved, about a second after the tap.
+ * By then Safari, and most mobile browsers, no longer count it as the
+ * customer's own action and silently block a new tab: no error, no
+ * WhatsApp, just a button that seemed to do nothing. A blocked
+ * `window.open` returns null, so when that happens this takes the current
+ * tab to WhatsApp instead. Moving the page is never blocked, and the cart
+ * and order history live in localStorage, so coming back loses nothing.
+ *
+ * No "noopener" in the features string: with it, `window.open` returns null
+ * even when the tab did open, and there would be no way to tell. The opener
+ * is cut by hand instead.
+ */
+function openWhatsApp(url: string) {
+  const tab = window.open(url, "_blank");
+  if (tab) {
+    tab.opener = null;
+    return;
+  }
+  window.location.href = url;
+}
+
 export function CartDrawer() {
   const {
     open,
@@ -165,7 +189,7 @@ export function CartDrawer() {
     if (result.ok) {
       placeOrder(); // file it locally too, so "your last order" still works
       setPlaced({ code: result.code, whatsappUrl: result.whatsappUrl });
-      window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
+      openWhatsApp(result.whatsappUrl);
       return;
     }
 
@@ -191,7 +215,7 @@ export function CartDrawer() {
     if (result.error === "network") {
       const href = `${links.whatsapp}?text=${encodeURIComponent(whatsappMessage(lines, name))}`;
       placeOrder();
-      window.open(href, "_blank", "noopener,noreferrer");
+      openWhatsApp(href);
       return;
     }
 
@@ -414,7 +438,11 @@ export function CartDrawer() {
                   </span>
                 </div>
 
-                {error && <p className="mt-3 text-xs text-gold-600">{error}</p>}
+                {error && (
+                  <p role="alert" className="mt-3 text-sm font-medium text-gold-600">
+                    {error}
+                  </p>
+                )}
 
                 <button
                   type="button"
