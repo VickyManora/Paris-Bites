@@ -121,12 +121,46 @@ export function CartDrawer() {
     return () => window.removeEventListener("keydown", onKey);
   }, [setOpen]);
 
+  /* Freeze the page behind the drawer. overflow: hidden alone does not do
+     it on iPhone: Safari still scrolls the page when the keyboard opens,
+     and smoothly, because html has scroll-behavior: smooth. The drawer's
+     fields then move while Safari keeps drawing the cursor where they
+     were, so it shows up below the field. Pinning the body in place with
+     position: fixed stops the page scrolling at all; the scroll position
+     is put back exactly when the drawer closes. */
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const html = document.documentElement.style;
+    const body = document.body.style;
+    const y = window.scrollY;
+    const prev = {
+      scrollBehavior: html.scrollBehavior,
+      overflow: body.overflow,
+      position: body.position,
+      top: body.top,
+      left: body.left,
+      right: body.right,
+      width: body.width,
+    };
+
+    html.scrollBehavior = "auto";
+    body.overflow = "hidden";
+    body.position = "fixed";
+    body.top = `-${y}px`;
+    body.left = "0";
+    body.right = "0";
+    body.width = "100%";
+
     return () => {
-      document.body.style.overflow = prev;
+      body.overflow = prev.overflow;
+      body.position = prev.position;
+      body.top = prev.top;
+      body.left = prev.left;
+      body.right = prev.right;
+      body.width = prev.width;
+      // jump straight back to where they were, not a smooth scroll from the top
+      window.scrollTo(0, y);
+      html.scrollBehavior = prev.scrollBehavior;
     };
   }, [open]);
 
@@ -548,7 +582,7 @@ function ContactDetails({
           onChange={(e) => onName(e.target.value)}
           placeholder={copy.namePlaceholder}
           autoComplete="name"
-          className="mt-2 w-full rounded-full border border-ink-900/12 bg-cream-50 px-5 py-3 text-base text-ink-900 outline-none sm:text-sm transition-colors placeholder:text-muted focus:border-gold-500"
+          className="mt-2 w-full rounded-full border border-ink-900/12 bg-cream-50 px-5 py-3 text-base text-ink-900 outline-none transition-colors sm:text-sm placeholder:text-muted focus:border-gold-500"
         />
       </label>
 
@@ -557,11 +591,18 @@ function ContactDetails({
         <input
           ref={phoneRef}
           value={phone}
-          onChange={(e) => onPhone(e.target.value)}
+          /* digits only, plus a leading + for an autofilled +91; anything
+             else typed on a desktop keyboard is simply not entered */
+          onChange={(e) => {
+            const v = e.target.value;
+            const plus = v.trimStart().startsWith("+") ? "+" : "";
+            onPhone(plus + v.replace(/\D/g, "").slice(0, 15));
+          }}
           placeholder="10-digit mobile"
-          inputMode="tel"
+          type="tel"
+          inputMode="numeric"
           autoComplete="tel"
-          className="mt-2 w-full rounded-full border border-ink-900/12 bg-cream-50 px-5 py-3 text-base text-ink-900 outline-none sm:text-sm transition-colors placeholder:text-muted focus:border-gold-500"
+          className="mt-2 w-full rounded-full border border-ink-900/12 bg-cream-50 px-5 py-3 text-base text-ink-900 outline-none transition-colors sm:text-sm placeholder:text-muted focus:border-gold-500"
         />
       </label>
     </div>
